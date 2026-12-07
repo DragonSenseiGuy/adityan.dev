@@ -47,6 +47,7 @@ test('the homepage ships a Markdown twin', () => {
   const md = read('index.md');
   assert.ok(md.length > 200, 'nonempty, real content');
   assert.ok(md.startsWith('# Aditya N'), 'starts with the page title');
+  assert.match(md, /^I'm Aditya N, a developer in Boston known online as DragonSenseiGuy\./m);
   assert.match(md, /[Ss]lack bots/);
   assert.match(md, /[Pp]ython/);
 });
@@ -145,6 +146,7 @@ test('homepage title, social previews and crawl metadata identify Aditya N', () 
   const description = "Aditya N, also known as DragonSenseiGuy, is the developer behind adityan.dev. Explore Aditya's open-source projects and writing.";
   assert.ok(home.includes(`<title>${title}</title>`));
   assert.match(home, /<h1>Aditya N<\/h1>/);
+  assert.match(home, /<p class="lede">I'm Aditya N, a developer in Boston known online as DragonSenseiGuy\./);
   assert.ok(home.includes(`<meta name="description" content="${description}">`));
   assert.ok(home.includes(`<meta property="og:title" content="${title}">`));
   assert.ok(home.includes(`<meta name="twitter:title" content="${title}">`));
