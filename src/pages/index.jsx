@@ -35,7 +35,7 @@ export const element = (
   >
     <main class="container">
       <Hero variant="hero" title={site.name}>
-        <p class="lede">i am a developer in boston, building robots, slack bots, and websites with <a href="https://hackclub.com">hack club</a>. i work mostly in python and javascript. when i am off the clock i mess around with servers and build fun projects.</p>
+        <p class="lede">i'm {site.name}, a developer in boston known online as DragonSenseiGuy. i build robots, slack bots, and websites with <a href="https://hackclub.com">hack club</a>, mostly in python and javascript. in my spare time, i tinker with servers and build projects for fun.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="/projects">See my projects <ArrowRightIcon /></a>
           <a class="btn btn-ghost" href="/contact">Get in touch</a>
@@ -55,7 +55,7 @@ export const element = (
             <h2 class="section-title" id="about-title">About</h2>
           </div>
           <div class="prose">
-            <p>i'm aditya, and i go by <strong>DragonSenseiGuy</strong> (or dragon or dsg) around the internet. most of what i make exists because something annoyed me enough that i figured it would be cheaper for me to build it myself.</p>
+            <p>i also go by dragon or dsg. most of what i make exists because something annoyed me enough that i figured it would be cheaper for me to build it myself.</p>
             <p>i spend a lot of time in the hack club community, building things alongside other makers. away from all that, i run a homelab and agent servers off old laptops i have.</p>
             <p><a href="/about">More about {site.name}</a></p>
           </div>
