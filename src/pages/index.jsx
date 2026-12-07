@@ -35,7 +35,7 @@ export const element = (
   >
     <main class="container">
       <Hero variant="hero" title={site.name}>
-        <p class="lede">I'm {site.name}, a developer in Boston known online as DragonSenseiGuy. I build robots, Slack bots, and websites with <a href="https://hackclub.com">Hack Club</a>, mostly in Python and JavaScript. In my spare time, I tinker with servers and build projects for fun.</p>
+        <p class="lede">i'm {site.name}, a developer in boston known online as DragonSenseiGuy. i build robots, slack bots, and websites with <a href="https://hackclub.com">hack club</a>, mostly in python and javascript. in my spare time, i tinker with servers and build projects for fun.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="/projects">See my projects <ArrowRightIcon /></a>
           <a class="btn btn-ghost" href="/contact">Get in touch</a>
