@@ -242,6 +242,17 @@ test('privacy page is real content, not a stub', async () => {
   assert.match(sitemap, /<loc>https:\/\/[^/]+\/privacy<\/loc>/);
 });
 
+test('every page loads the self-hosted Rybbit tracker', async () => {
+  const { posts } = await import(`${import.meta.dirname}/../src/data/posts.js`);
+  const pages = ['index.html', 'about.html', 'blog.html', 'projects.html', 'contact.html', 'privacy.html', `blog/${posts[0].slug}.html`];
+  for (const file of pages) {
+    const html = read(file);
+    assert.ok(html.includes('src="https://rybbit.adityan.dev/api/script.js"'), `${file} loads Rybbit`);
+    assert.ok(html.includes('data-site-id="d9e6033acf86"'), `${file} carries the site ID`);
+    assert.ok(html.indexOf('rybbit.adityan.dev') < html.indexOf('</head>'), `${file} loads it in the head`);
+  }
+});
+
 test('build artifacts all exist', () => {
   for (const file of ['index.html', 'index.md', '404.html', '404.md', 'llms.txt', 'robots.txt', 'sitemap.xml', 'feed.xml', 'about.html', 'contact.html', 'privacy.html']) {
     assert.ok(existsSync(join(dist, file)), `dist/${file} exists`);

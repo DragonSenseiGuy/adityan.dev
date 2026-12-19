@@ -144,6 +144,13 @@ export function Document({
         {jsonLd && (
           <script type="application/ld+json">{raw(`\n${JSON.stringify(jsonLd, null, 2)}\n  `)}</script>
         )}
+        {/* Self-hosted, cookie-free analytics. The site ID is public: it names
+            the dashboard entry, it is not a credential. */}
+        <script
+          src="https://rybbit.adityan.dev/api/script.js"
+          data-site-id="d9e6033acf86"
+          defer
+        ></script>
       </head>
       <body>
         <Nav current={current} />
